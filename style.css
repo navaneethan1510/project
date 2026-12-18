@@ -1,0 +1,166 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f5ed;
+    color: #263b2c;
+}
+
+header {
+    background: #155c32;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.dashboard {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 30px;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    background: white;
+    width: 220px;
+    padding: 25px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #0001;
+    border-bottom: 5px solid #25934e;
+}
+
+.stat-card h2 {
+    font-size: 35px;
+    color: #208044;
+    margin-top: 15px;
+}
+
+.container {
+    background: white;
+    margin: 25px auto;
+    padding: 30px;
+    width: 90%;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #0001;
+}
+
+.container h2 {
+    color: #176535;
+    margin-bottom: 25px;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+label {
+    font-weight: bold;
+    align-self: end;
+}
+
+input {
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    width: 100%;
+}
+
+button {
+    padding: 13px;
+    border: none;
+    background: #218447;
+    color: white;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #155c32;
+}
+
+#saveBtn {
+    grid-column: span 2;
+}
+
+#search {
+    margin-bottom: 20px;
+    max-width: 350px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+th {
+    background: #155c32;
+    color: white;
+    padding: 15px;
+}
+
+td {
+    padding: 13px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+tr:hover {
+    background: #edf7ee;
+}
+
+.edit-btn {
+    background: #e5a526;
+    margin: 3px;
+}
+
+.delete-btn {
+    background: #d94242;
+    margin: 3px;
+}
+
+footer {
+    background: #155c32;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+@media(max-width: 650px) {
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    #saveBtn {
+        grid-column: span 1;
+    }
+
+    .container {
+        padding: 20px;
+        width: 95%;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+}

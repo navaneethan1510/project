@@ -1,0 +1,721 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NN Integrated Farm</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f7f3;
+    color: #263b2c;
+}
+
+/* HEADER */
+header {
+    background: #174d30;
+    color: white;
+    padding: 22px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header h1 {
+    font-size: 25px;
+}
+
+header p {
+    color: #ccebd4;
+    margin-top: 5px;
+}
+
+/* MAIN */
+.container {
+    width: 94%;
+    max-width: 1250px;
+    margin: 30px auto;
+}
+
+.section-title {
+    margin-bottom: 20px;
+    color: #174d30;
+}
+
+/* DASHBOARD */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0000000b;
+    border-left: 5px solid #279653;
+}
+
+.card p {
+    color: #68766c;
+    font-size: 14px;
+}
+
+.card h2 {
+    color: #176439;
+    font-size: 30px;
+    margin-top: 12px;
+}
+
+/* FORM */
+.panel {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 12px #0000000b;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d4ddd5;
+    border-radius: 7px;
+    font-size: 14px;
+    background: white;
+}
+
+input:focus, textarea:focus {
+    outline: 2px solid #8ccba1;
+    border-color: #279653;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    color: white;
+    background: #228449;
+    font-weight: bold;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.secondary {
+    background: #506b59;
+}
+
+.danger {
+    background: #d84949;
+}
+
+.edit {
+    background: #d59b25;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+/* TABLE */
+.table-panel {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.table-top input {
+    max-width: 320px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+}
+
+th {
+    background: #174d30;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+td {
+    padding: 13px;
+    border-bottom: 1px solid #e4eae4;
+    font-size: 13px;
+}
+
+tr:hover {
+    background: #f3faf4;
+}
+
+td button {
+    padding: 7px 10px;
+    margin: 2px;
+    font-size: 12px;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px;
+    color: #777;
+}
+
+.status {
+    color: #238447;
+    font-weight: bold;
+}
+
+.note {
+    color: #718075;
+    font-size: 13px;
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+footer {
+    background: #174d30;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+@media(max-width: 800px) {
+    .dashboard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>🐄 NN Integrated Farm</h1>
+        <p>Cow Farm Management System</p>
+    </div>
+    <div>🌿 Smart Farm Management</div>
+</header>
+
+<main class="container">
+
+    <!-- DASHBOARD -->
+
+    <h2 class="section-title">Farm Dashboard</h2>
+
+    <div class="dashboard">
+
+        <div class="card">
+            <p>🐄 Total Cows</p>
+            <h2 id="total">0</h2>
+        </div>
+
+        <div class="card">
+            <p>💉 AI Records</p>
+            <h2 id="aiTotal">0</h2>
+        </div>
+
+        <div class="card">
+            <p>🐮 Calving Records</p>
+            <h2 id="birthTotal">0</h2>
+        </div>
+
+        <div class="card">
+            <p>📅 Upcoming Calving</p>
+            <h2 id="upcoming">0</h2>
+        </div>
+
+    </div>
+
+    <!-- COW FORM -->
+
+    <div class="panel">
+
+        <h2 class="section-title" id="formTitle">
+            ➕ Add New Cow
+        </h2>
+
+        <form id="cowForm">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Cow Number / ID *</label>
+                    <input id="cowId" type="text"
+                    placeholder="Example: COW001" required>
+                </div>
+
+                <div class="field">
+                    <label>Cow Date of Birth</label>
+                    <input id="cowDob" type="date">
+                </div>
+
+                <div class="field">
+                    <label>AI Date</label>
+                    <input id="aiDate" type="date">
+                </div>
+
+                <div class="field">
+                    <label>AI Time</label>
+                    <input id="aiTime" type="time">
+                </div>
+
+                <div class="field">
+                    <label>Expected Calving Date</label>
+                    <input id="expectedDate" type="date">
+                </div>
+
+                <div class="field">
+                    <label>Actual Calving / Birth Date</label>
+                    <input id="birthDate" type="date">
+                </div>
+
+                <div class="field full">
+                    <label>Calf Details</label>
+                    <input id="calf" type="text"
+                    placeholder="Example: Female calf">
+                </div>
+
+            </div>
+
+            <p class="note">
+                Expected calving date is estimated as 283 days
+                after AI. You can change this date manually.
+                It is only an estimate, not a guaranteed birth date.
+            </p>
+
+            <div class="actions">
+                <button type="submit" id="saveButton">
+                    Save Cow Record
+                </button>
+
+                <button type="reset" class="secondary"
+                onclick="cancelEdit()">
+                    Clear Form
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- RECORD TABLE -->
+
+    <div class="table-panel">
+
+        <div class="table-top">
+            <h2 class="section-title">📋 Cow Records</h2>
+
+            <input type="search" id="search"
+            placeholder="Search Cow ID..."
+            oninput="displayRecords()">
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cow ID</th>
+                        <th>Cow DOB</th>
+                        <th>AI Date</th>
+                        <th>AI Time</th>
+                        <th>Expected Calving</th>
+                        <th>Actual Birth</th>
+                        <th>Calf Details</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="records"></tbody>
+            </table>
+
+        </div>
+
+        <div class="actions">
+            <button onclick="exportCSV()">
+                📥 Download Excel-compatible CSV
+            </button>
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    <h3>🌿 NN Integrated Farm</h3>
+    <p>Caring for Cows | Growing the Future</p>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+
+// LOAD SAVED DATA
+let cows = [];
+
+try {
+    cows = JSON.parse(
+        localStorage.getItem("nnFarmCows") || "[]"
+    );
+    if (!Array.isArray(cows)) cows = [];
+} catch {
+    cows = [];
+}
+
+let editingId = null;
+
+const $ = id => document.getElementById(id);
+
+// SAVE DATA
+function saveData() {
+    localStorage.setItem(
+        "nnFarmCows",
+        JSON.stringify(cows)
+    );
+}
+
+// FORMAT DATE
+function formatDate(date) {
+    if (!date) return "-";
+
+    const parts = date.split("-");
+    if (parts.length !== 3) return date;
+
+    return parts[2] + "-" + parts[1] + "-" + parts[0];
+}
+
+// ESTIMATE CALVING DATE
+$("aiDate").addEventListener("change", function() {
+    if (!this.value) {
+        $("expectedDate").value = "";
+        return;
+    }
+
+    let date = new Date(this.value + "T12:00:00");
+    date.setDate(date.getDate() + 283);
+
+    $("expectedDate").value =
+        date.getFullYear() + "-" +
+        String(date.getMonth() + 1).padStart(2, "0") + "-" +
+        String(date.getDate()).padStart(2, "0");
+});
+
+// ADD OR UPDATE
+$("cowForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let cow = {
+        id: $("cowId").value.trim(),
+        dob: $("cowDob").value,
+        aiDate: $("aiDate").value,
+        aiTime: $("aiTime").value,
+        expected: $("expectedDate").value,
+        birth: $("birthDate").value,
+        calf: $("calf").value.trim()
+    };
+
+    if (!cow.id) {
+        alert("Please enter Cow ID");
+        return;
+    }
+
+    let duplicate = cows.some(c =>
+        c.id.toLowerCase() === cow.id.toLowerCase()
+        && c.id !== editingId
+    );
+
+    if (duplicate) {
+        alert("Cow ID already exists!");
+        return;
+    }
+
+    if (editingId !== null) {
+
+        let index = cows.findIndex(c => c.id === editingId);
+
+        if (index !== -1) {
+            cows[index] = cow;
+        }
+
+        alert("Cow record updated!");
+
+    } else {
+
+        cows.push(cow);
+        alert("Cow record saved!");
+
+    }
+
+    saveData();
+    cancelEdit();
+    displayRecords();
+
+});
+
+// DISPLAY RECORDS
+function displayRecords() {
+
+    let tbody = $("records");
+    let search = $("search").value.toLowerCase();
+
+    tbody.replaceChildren();
+
+    let filtered = cows.filter(c =>
+        c.id.toLowerCase().includes(search)
+    );
+
+    if (filtered.length === 0) {
+
+        let row = document.createElement("tr");
+        let cell = document.createElement("td");
+
+        cell.colSpan = 8;
+        cell.className = "empty";
+        cell.textContent = "No cow records found.";
+
+        row.appendChild(cell);
+        tbody.appendChild(row);
+
+    }
+
+    filtered.forEach(cow => {
+
+        let row = document.createElement("tr");
+
+        let values = [
+            cow.id,
+            formatDate(cow.dob),
+            formatDate(cow.aiDate),
+            cow.aiTime || "-",
+            formatDate(cow.expected),
+            formatDate(cow.birth),
+            cow.calf || "-"
+        ];
+
+        values.forEach(value => {
+            let cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        let action = document.createElement("td");
+
+        let edit = document.createElement("button");
+        edit.textContent = "Edit";
+        edit.className = "edit";
+        edit.onclick = () => editCow(cow.id);
+
+        let del = document.createElement("button");
+        del.textContent = "Delete";
+        del.className = "danger";
+        del.onclick = () => deleteCow(cow.id);
+
+        action.append(edit, del);
+        row.appendChild(action);
+
+        tbody.appendChild(row);
+
+    });
+
+    updateDashboard();
+
+}
+
+// DASHBOARD
+function updateDashboard() {
+
+    $("total").textContent = cows.length;
+
+    $("aiTotal").textContent =
+        cows.filter(c => c.aiDate).length;
+
+    $("birthTotal").textContent =
+        cows.filter(c => c.birth).length;
+
+    let today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    let upcomingCount = cows.filter(c => {
+        if (!c.expected || c.birth) return false;
+
+        let date = new Date(c.expected + "T00:00:00");
+        let days = (date - today) / 86400000;
+
+        return days >= 0 && days <= 30;
+    }).length;
+
+    $("upcoming").textContent = upcomingCount;
+
+}
+
+// EDIT
+function editCow(id) {
+
+    let cow = cows.find(c => c.id === id);
+
+    if (!cow) return;
+
+    $("cowId").value = cow.id;
+    $("cowDob").value = cow.dob;
+    $("aiDate").value = cow.aiDate;
+    $("aiTime").value = cow.aiTime;
+    $("expectedDate").value = cow.expected;
+    $("birthDate").value = cow.birth;
+    $("calf").value = cow.calf;
+
+    editingId = id;
+
+    $("formTitle").textContent = "✏️ Edit Cow Record";
+    $("saveButton").textContent = "Update Cow Record";
+
+    window.scrollTo({top: 0, behavior: "smooth"});
+
+}
+
+// CANCEL EDIT
+function cancelEdit() {
+
+    editingId = null;
+
+    $("cowForm").reset();
+
+    $("formTitle").textContent = "➕ Add New Cow";
+    $("saveButton").textContent = "Save Cow Record";
+
+}
+
+// DELETE
+function deleteCow(id) {
+
+    if (!confirm("Delete record for " + id + "?")) {
+        return;
+    }
+
+    cows = cows.filter(c => c.id !== id);
+
+    saveData();
+    displayRecords();
+
+}
+
+// EXPORT CSV
+function exportCSV() {
+
+    if (cows.length === 0) {
+        alert("No records to export!");
+        return;
+    }
+
+    let headers = [
+        "Cow ID", "Cow DOB", "AI Date",
+        "AI Time", "Expected Calving",
+        "Actual Birth", "Calf Details"
+    ];
+
+    let rows = cows.map(c => [
+        c.id, c.dob, c.aiDate, c.aiTime,
+        c.expected, c.birth, c.calf
+    ]);
+
+    function escapeCSV(value) {
+        return '"' + String(value || "").replace(/"/g, '""') + '"';
+    }
+
+    let csv = [headers, ...rows]
+        .map(row => row.map(escapeCSV).join(","))
+        .join("\n");
+
+    let blob = new Blob(
+        ["\uFEFF" + csv],
+        {type: "text/csv;charset=utf-8;"}
+    );
+
+    let url = URL.createObjectURL(blob);
+    let link = document.createElement("a");
+
+    link.href = url;
+    link.download = "NN_Farm_Cow_Records.csv";
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+}
+
+// INITIAL LOAD
+displayRecords();
+
+</script>
+
+</body>
+</html>
